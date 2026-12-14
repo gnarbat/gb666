@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GNARBAT // Concrete Crypt</title>
+
+
+<style>
+
+* {
+
+ box-sizing: border-box;
+
+}
+
+
+body {
+
+ margin: 0;
+
+ background: #09060d;
+
+ color: #ddd0e8;
+
+ font-family: Arial, sans-serif;
+
+}
+
+
+nav {
+
+ padding: 15px;
+
+ background: #170e20;
+
+ border-bottom: 1px solid #67477c;
+
+}
+
+
+nav a {
+
+ color: #b88ae0;
+
+ text-decoration: none;
+
+ margin-right: 15px;
+
+ font-size: 13px;
+
+}
+
+
+.crypt {
+
+ max-width: 1000px;
+
+ margin: auto;
+
+ padding: 20px;
+
+}
+
+
+header {
+
+ text-align: center;
+
+ padding: 40px 0;
+
+}
+
+
+header h1 {
+
+ font-size: clamp(28px, 6vw, 48px);
+
+ color: #c397ec;
+
+ letter-spacing: 5px;
+
+ text-shadow: 3px 3px #43234f;
+
+}
+
+
+.subtitle {
+
+ color: #a6d77c;
+
+ letter-spacing: 3px;
+
+ font-size: 11px;
+
+}
+
+
+.tape {
+
+ background: #211829;
+
+ border: 2px solid #705080;
+
+ padding: 15px;
+
+ margin: 25px 0;
+
+ box-shadow: 5px 5px #030205;
+
+}
+
+
+.tape-top, .tape-bottom {
+
+ display: flex;
+
+ justify-content: space-between;
+
+ padding: 8px;
+
+ font-size: 11px;
+
+ letter-spacing: 2px;
+
+}
+
+
+.rec {
+
+ color: red;
+
+ animation: blink 1s infinite;
+
+}
+
+
+@keyframes blink {
+
+ 50% { opacity: 0.15; }
+
+}
+
+
+video {
+
+ display: block;
+
+ width: 100%;
+
+ background: black;
+
+}
+
+
+h2 {
+
+ color: #b98bdf;
+
+}
+
+
+.tape-grid {
+
+ display: grid;
+
+ grid-template-columns: repeat(2, 1fr);
+
+ gap: 15px;
+
+}
+
+
+.tape-card {
+
+ background: #19121f;
+
+ border: 1px solid #594068;
+
+ padding: 15px;
+
+}
+
+
+.tape-card h3 {
+
+ color: #a6d77c;
+
+}
+
+
+.tape-drop {
+
+ text-align: center;
+
+ border: 1px dashed #85619a;
+
+ padding: 30px 15px;
+
+ margin: 45px 0;
+
+}
+
+
+.tape-drop a {
+
+ display: inline-block;
+
+ color: #a6d77c;
+
+ border: 1px solid #a6d77c;
+
+ padding: 12px 20px;
+
+ text-decoration: none;
+
+}
+
+
+footer {
+
+ text-align: center;
+
+ color: #806b8e;
+
+ font-size: 11px;
+
+ padding: 30px;
+
+ letter-spacing: 3px;
+
+}
+
+
+@media(max-width: 600px) {
+
+ .tape-grid {
+
+ grid-template-columns: 1fr;
+
+ }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<nav>
+
+ <a href="index.html">GNARBAT</a>
+
+ <a href="skate.html">SKATE</a>
+
+ <a href="music.html">MUSIC</a>
+
+ <a href="art.html">ART</a>
+
+</nav>
+
+
+<main class="crypt">
+
+
+<header>
+
+ <p class="subtitle">GNARBAT VIDEO DIVISION</p>
+
+ <h1>THE CONCRETE CRYPT</h1>
+
+ <p>UNAUTHORIZED FOOTAGE FROM THE UNDERGROUND</p>
+
+</header>
+
+
+<section>
+
+ <div class="tape">
+
+
+ <div class="tape-top">
+
+ <span>PLAY ▶</span>
+
+ <span class="rec">● REC</span>
+
+ </div>
+
+
+ <h2>NOW PLAYING // TAPE 001</h2>
+
+
+ <video controls playsinline preload="metadata">
+
+ <source src="videos/VID_20261211_083706947.MP4"
+
+ type="video/mp4">
+
+ Your browser cannot play this video.
+
+ </video>
+
+
+ <div class="tape-bottom">
+
+ <span>GNARBAT ORIGINALS</span>
+
+ <span>VHS-001</span>
+
+ </div>
+
+
+ <p>Fresh footage from the cave.</p>
+
+ </div>
+
+</section>
+
+
+<section>
+
+ <h2>/// THE TAPE COLLECTION ///</h2>
+
+
+ <div class="tape-grid">
+
+
+ <div class="tape-card">
+
+ <p>VHS-002</p>
+
+ <h3>SESSION TWO</h3>
+
+ <p>MORE FOOTAGE COMING SOON.</p>
+
+ </div>
+
+
+ <div class="tape-card">
+
+ <p>VHS-003</p>
+
+ <h3>THE BAIL REEL</h3>
+
+ <p>MORE FOOTAGE COMING SOON.</p>
+
+ </div>
+
+
+ </div>
+
+</section>
+
+
+<section class="tape-drop">
+
+ <h2>THE TAPE DROP</h2>
+
+ <p>Got footage? Send it to the cave.</p>
+
+ <a href="submit.html">SUBMIT YOUR FOOTAGE</a>
+
+</section>
+
+
+</main>
+
+
+<footer>
+
+ END OF TAPE // GNARBAT
+
+</footer>
+
+
+</body>
+
+</html>
