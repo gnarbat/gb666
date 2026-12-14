@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GNARBAT - Welcome to the cave</title>
+
+
+<style>
+
+* { box-sizing: border-box; }
+
+
+body {
+
+ margin: 0;
+
+ background: #101014;
+
+ color: #eee;
+
+ font-family: Arial, sans-serif;
+
+ overflow-x: hidden;
+
+}
+
+
+header {
+
+ padding: 24px;
+
+ display: flex;
+
+ justify-content: space-between;
+
+ align-items: center;
+
+ flex-wrap: wrap;
+
+ gap: 20px;
+
+ border-bottom: 1px solid #34303b;
+
+}
+
+
+.logo {
+
+ background: none;
+
+ border: none;
+
+ color: #b56aff;
+
+ font-size: 2rem;
+
+ font-weight: 900;
+
+ cursor: pointer;
+
+ letter-spacing: 3px;
+
+}
+
+
+.logo-bat {
+
+ display: inline-block;
+
+ color: #aaff55;
+
+ transition: transform .2s;
+
+}
+
+
+.logo:hover .logo-bat {
+
+ transform: rotate(-15deg) scale(1.2);
+
+}
+
+
+nav {
+
+ display: flex;
+
+ gap: 20px;
+
+ flex-wrap: wrap;
+
+}
+
+
+nav a {
+
+ color: #aaff55;
+
+ text-decoration: none;
+
+ font-weight: bold;
+
+ letter-spacing: 1px;
+
+}
+
+
+nav a:hover { color: #b56aff; }
+
+
+main {
+
+ padding: 65px 20px;
+
+ text-align: center;
+
+ min-height: 260px;
+
+}
+
+
+main h2 {
+
+ color: #b56aff;
+
+ letter-spacing: 2px;
+
+}
+
+
+main p { color: #aaa; }
+
+
+.chase-scene {
+
+ display: none;
+
+ position: relative;
+
+ width: 100%;
+
+ height: 300px;
+
+ overflow: hidden;
+
+ background: linear-gradient(#17131f, #101014);
+
+ border-top: 1px solid #342441;
+
+ border-bottom: 1px solid #342441;
+
+}
+
+
+.chase-scene.playing { display: block; }
+
+
+.ground {
+
+ position: absolute;
+
+ bottom: 22px;
+
+ height: 2px;
+
+ width: 100%;
+
+ background: #744b91;
+
+ box-shadow: 0 0 12px #a855f7;
+
+}
+
+
+.midna {
+
+ position: absolute;
+
+ bottom: 22px;
+
+ left: 8%;
+
+ width: 190px;
+
+ height: 250px;
+
+ transform-origin: bottom center;
+
+ z-index: 2;
+
+}
+
+
+.midna-svg {
+
+ width: 100%;
+
+ height: 100%;
+
+ overflow: visible;
+
+}
+
+
+.midna-body { transform-origin: 100px 174px; }
+
+.midna-head { transform-origin: 100px 100px; }
+
+.midna-hair { transform-origin: 100px 100px; }
+
+
+.midna-arms {
+
+ transform-origin: 102px 147px;
+
+}
+
+
+.left-leg, .right-leg {
+
+ transform-box: view-box;
+
+ transform-origin: 100px 174px;
+
+}
+
+
+.chase-bat {
+
+ position: absolute;
+
+ width: 65px;
+
+ height: 50px;
+
+ left: 25%;
+
+ bottom: 100px;
+
+ opacity: 0;
+
+ z-index: 3;
+
+}
+
+
+.bat-svg { width: 100%; height: 100%; }
+
+.bat-wings { transform-origin: 50% 50%; }
+
+
+.speech-bubble {
+
+ position: absolute;
+
+ left: 10%;
+
+ top: 15px;
+
+ background: #29202f;
+
+ color: #baff79;
+
+ border: 1px solid #b56aff;
+
+ border-radius: 12px;
+
+ padding: 9px 14px;
+
+ font-size: 14px;
+
+ opacity: 0;
+
+ z-index: 5;
+
+}
+
+
+.speech-bubble:after {
+
+ content: "";
+
+ position: absolute;
+
+ bottom: -7px;
+
+ left: 20px;
+
+ width: 12px;
+
+ height: 12px;
+
+ background: #29202f;
+
+ border-right: 1px solid #b56aff;
+
+ border-bottom: 1px solid #b56aff;
+
+ transform: rotate(45deg);
+
+}
+
+
+.scene-hint {
+
+ color: #777;
+
+ font-size: 12px;
+
+ text-align: center;
+
+ padding: 12px;
+
+}
+
+
+/* Animation states */
+
+
+.playing .midna {
+
+ animation: midna-run 3.5s ease-in-out forwards;
+
+}
+
+
+.playing .midna-body {
+
+ animation: body-bounce .32s ease-in-out infinite alternate;
+
+}
+
+
+.playing .midna-head {
+
+ animation: head-bob .32s ease-in-out infinite alternate;
+
+}
+
+
+.playing .midna-hair {
+
+ animation: hair-swing .45s ease-in-out infinite alternate;
+
+}
+
+
+.playing .midna-arms {
+
+ animation: arm-run .32s ease-in-out infinite alternate;
+
+}
+
+
+.playing .left-leg {
+
+ animation: leg-run .32s ease-in-out infinite alternate;
+
+}
+
+
+.playing .right-leg {
+
+ animation: leg-run .32s ease-in-out infinite alternate-reverse;
+
+}
+
+
+.playing .chase-bat {
+
+ animation: bat-flight 3.5s ease-in-out .2s forwards;
+
+}
+
+
+.playing .bat-wings {
+
+ animation: flap .12s ease-in-out infinite alternate;
+
+}
+
+
+.playing .speech-bubble {
+
+ animation: bubble-show .5s ease .4s forwards;
+
+}
+
+
+@keyframes midna-run {
+
+ 0% { left: 8%; }
+
+ 30% { left: 19%; }
+
+ 65% { left: 39%; }
+
+ 100% { left: 55%; }
+
+}
+
+
+@keyframes body-bounce {
+
+ from { transform: translateY(0) rotate(-3deg); }
+
+ to { transform: translateY(-9px) rotate(3deg); }
+
+}
+
+
+@keyframes head-bob {
+
+ from { transform: rotate(-3deg); }
+
+ to { transform: rotate(4deg); }
+
+}
+
+
+@keyframes hair-swing {
+
+ from { transform: rotate(-5deg); }
+
+ to { transform: rotate(8deg); }
+
+}
+
+
+@keyframes arm-run {
+
+ from { transform: rotate(-22deg); }
+
+ to { transform: rotate(24deg); }
+
+}
+
+
+@keyframes leg-run {
+
+ from { transform: rotate(-28deg); }
+
+ to { transform: rotate(28deg); }
+
+}
+
+
+@keyframes bat-flight {
+
+ 0% { left: 25%; bottom: 100px; opacity: 0; }
+
+ 10% { opacity: 1; }
+
+ 40% { bottom: 170px; }
+
+ 70% { bottom: 115px; }
+
+ 100% { left: 110%; bottom: 180px; opacity: 0; }
+
+}
+
+
+@keyframes flap {
+
+ from { transform: scaleY(.65); }
+
+ to { transform: scaleY(1.15); }
+
+}
+
+
+@keyframes bubble-show {
+
+ from { opacity: 0; transform: scale(.7); }
+
+ to { opacity: 1; transform: scale(1); }
+
+}
+
+
+@media (max-width: 600px) {
+
+ header {
+
+ flex-direction: column;
+
+ align-items: flex-start;
+
+ }
+
+
+ nav { gap: 14px; }
+
+
+ .midna {
+
+ width: 155px;
+
+ height: 210px;
+
+ }
+
+
+ .speech-bubble { left: 5%; }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+ <button class="logo" id="gnarbat-logo">
+
+ GNAR<span class="logo-bat">BAT</span>
+
+ </button>
+
+
+ <nav>
+
+ <a href="art.html">ART</a>
+
+ <a href="skate.html">SKATE</a>
+
+ <a href="music.html">MUSIC</a>
+
+ <a href="contact.html">CONTACT</a>
+ 
+   
+
+<main>
+
+ <h2>WELCOME TO THE CAVE :).</h2>
+
+ <p>A little corner of the internet.</p>
+
+ 
+
+</main>
+
+
+<section class="chase-scene" id="chase-scene">
+
+
+ <div class="speech-bubble" id="speech-bubble">
+
+ Hey! Get back here!
+
+ </div>
+
+
+ <!-- MIDNA: CUSTOM TWILI-INSPIRED SVG -->
+
+ <div class="midna">
+
+ <svg class="midna-svg"
+
+ viewBox="0 0 220 260"
+
+ xmlns="http://www.w3.org/2000/svg">;
+
+
+ <!-- Long flowing blue hair -->
+
+ <g class="midna-hair">
+
+ <path d="M72 84 Q30 105 42 180
+
+ Q25 213 56 230
+
+ Q48 180 82 158 Z"
+
+ fill="#075e83" stroke="#053c61" stroke-width="3"/>
+
+
+ <path d="M135 78 Q192 65 185 145
+
+ Q212 175 177 221
+
+ Q188 174 149 153 Z"
+
+ fill="#087ca1" stroke="#053c61" stroke-width="3"/>
+
+
+ <path d="M77 116 Q43 156 60 204"
+
+ fill="none" stroke="#20b5cb" stroke-width="4"/>
+
+
+ <path d="M151 111 Q183 149 166 193"
+
+ fill="none" stroke="#20b5cb" stroke-width="4"/>
+
+ </g>
+
+
+ <!-- Legs -->
+
+ <g class="left-leg">
+
+ <path d="M85 166 L75 208 L91 213 L105 173"
+
+ fill="#d77c39" stroke="#542c25" stroke-width="3"/>
+
+ <path d="M75 205 Q57 211 61 221 L96 221 L94 212"
+
+ fill="#20202d" stroke="#0a0a10" stroke-width="3"/>
+
+ </g>
+
+
+ <g class="right-leg">
+
+ <path d="M116 166 L125 207 L143 207 L130 165"
+
+ fill="#d77c39" stroke="#542c25" stroke-width="3"/>
+
+ <path d="M124 204 Q113 213 120 221 L151 221 L145 208"
+
+ fill="#20202d" stroke="#0a0a10" stroke-width="3"/>
+
+ </g>
+
+
+ <g class="midna-body">
+
+ <!-- Body -->
+
+ <path d="M78 126 Q100 112 124 128
+
+ L139 179 Q112 193 77 179 Z"
+
+ fill="#d77c39" stroke="#63352a" stroke-width="3"/>
+
+
+ <!-- Twili markings -->
+
+ <path d="M97 133 L108 148 L98 159 L111 169"
+
+ fill="none" stroke="#42e8dc" stroke-width="4"
+
+ stroke-linecap="round"/>
+
+
+ <path d="M121 140 L133 151 L123 162"
+
+ fill="none" stroke="#42e8dc" stroke-width="3"
+
+ stroke-linecap="round"/>
+
+
+ <!-- Waist -->
+
+ <path d="M77 177 Q107 188 139 177 L132 190
+
+ Q105 201 81 189 Z"
+
+ fill="#142a39" stroke="#45d7d1" stroke-width="2"/>
+
+ </g>
+
+
+ <!-- Arms -->
+
+ <g class="midna-arms">
+
+ <path d="M79 133 Q57 139 50 164 L59 171
+
+ Q77 157 91 151"
+
+ fill="#d77c39" stroke="#63352a" stroke-width="3"/>
+
+
+ <path d="M126 133 Q148 139 154 158 L146 167
+
+ Q130 155 119 151"
+
+ fill="#d77c39" stroke="#63352a" stroke-width="3"/>
+
+
+ <path d="M52 162 L42 167 L56 176 L64 168"
+
+ fill="#e9a34f" stroke="#63352a" stroke-width="2"/>
+
+
+ <path d="M151 157 L164 164 L150 176 L143 166"
+
+ fill="#e9a34f" stroke="#63352a" stroke-width="2"/>
+
+ </g>
+
+
+ <!-- Head and helmet -->
+
+ <g class="midna-head">
+
+
+ <!-- Face -->
+
+ <path d="M73 77 Q76 49 108 48
+
+ Q145 50 148 84
+
+ L139 123 Q111 145 80 122 Z"
+
+ fill="#df8242" stroke="#673c2b" stroke-width="3"/>
+
+
+ <!-- Face markings -->
+
+ <path d="M83 99 L96 111 L91 120"
+
+ fill="none" stroke="#32d9cf" stroke-width="4"/>
+
+
+ <path d="M132 92 L121 105 L134 114"
+
+ fill="none" stroke="#32d9cf" stroke-width="4"/>
+
+
+ <!-- Visible eye -->
+
+ <path d="M105 87 Q120 76 135 88
+
+ Q121 101 106 92 Z"
+
+ fill="#f8dfad" stroke="#402b32" stroke-width="2"/>
+
+
+ <ellipse cx="122" cy="88" rx="4" ry="8" fill="#a32839"/>
+
+
+ <!-- Smile -->
+
+ <path d="M103 113 Q120 126 137 109"
+
+ fill="none" stroke="#652d2d" stroke-width="3"
+
+ stroke-linecap="round"/>
+
+
+ <!-- Giant Twili helmet -->
+
+ <path d="M63 83 Q51 42 75 22
+
+ L88 5 L99 31
+
+ L119 8 L126 34
+
+ L157 21 L151 53
+
+ Q166 75 145 91
+
+ L139 63 Q105 78 75 68 Z"
+
+ fill="#263d42" stroke="#0b202b" stroke-width="4"/>
+
+
+ <!-- Helmet cyan markings -->
+
+ <path d="M75 48 L93 61 L85 75"
+
+ fill="none" stroke="#49f0e1" stroke-width="5"
+
+ stroke-linecap="round"/>
+
+
+ <path d="M119 32 L111 53 L132 61 L144 47"
+
+ fill="none" stroke="#49f0e1" stroke-width="5"
+
+ stroke-linecap="round"/>
+
+
+ <path d="M93 21 L104 39 L96 50"
+
+ fill="none" stroke="#49f0e1" stroke-width="3"/>
+
+
+ <!-- Helmet side ornament -->
+
+ <path d="M145 65 L170 74 L151 89 L143 82"
+
+ fill="#263d42" stroke="#0b202b" stroke-width="3"/>
+
+
+ <circle cx="151" cy="74" r="5" fill="#49f0e1"/>
+
+
+ </g>
+
+
+ </svg>
+
+ </div>
+
+
+ <!-- FLYING BAT -->
+
+ <div class="chase-bat">
+
+ <svg class="bat-svg" viewBox="0 0 100 70"
+
+ xmlns="http://www.w3.org/2000/svg">;
+
+
+ <g class="bat-wings">
+
+ <path d="M50 35
+
+ Q34 5 5 10
+
+ Q16 28 3 47
+
+ Q25 39 39 54
+
+ L50 43 Z"
+
+ fill="#aaff55" stroke="#526c2e" stroke-width="3"/>
+
+
+ <path d="M50 35
+
+ Q66 5 95 10
+
+ Q84 28 97 47
+
+ Q75 39 61 54
+
+ L50 43 Z"
+
+ fill="#aaff55" stroke="#526c2e" stroke-width="3"/>
+
+ </g>
+
+
+ <ellipse cx="50" cy="39" rx="10" ry="15"
+
+ fill="#292039" stroke="#b56aff" stroke-width="2"/>
+
+
+ <circle cx="46" cy="35" r="2" fill="white"/>
+
+ <circle cx="54" cy="35" r="2" fill="white"/>
+
+
+ </svg>
+
+ </div>
+
+
+ <div class="ground"></div>
+
+
+</section>
+
+
+
+
+
+<script>
+
+const logo = document.getElementById("gnarbat-logo");
+
+const scene = document.getElementById("chase-scene");
+
+const bubble = document.getElementById("speech-bubble");
+
+
+let clickCount = 0;
+
+
+const quotes = [
+
+ "Hey! Get back here!",
+
+ "You little pest!",
+
+ "IT'S GETTING AWAY!",
+
+ "I'M GOING TO GET YOU!",
+
+ "FINE. TWILI MAGIC IT IS.",
+
+ "I DID NOT JUST GET OUTRUN BY A BAT."
+
+];
+
+
+logo.addEventListener("click", () => {
+
+ clickCount++;
+
+
+ const quote = quotes[
+
+ Math.min(clickCount - 1, quotes.length - 1)
+
+ ];
+
+
+ bubble.textContent = quote;
+
+
+ scene.classList.remove("playing");
+
+
+ // Restart all animations cleanly
+
+ void scene.offsetWidth;
+
+
+ scene.classList.add("playing");
+
+});
+
+
+</script>
+
+
+</body>
+
+</html>
