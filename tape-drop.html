@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GNARBAT — TAPE DROP</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .tape-drop {
+      max-width: 850px;
+      margin: 55px auto;
+      padding: 25px;
+      text-align: center;
+    }
+
+    .tape-drop h1 {
+      color: #bd8cff;
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      letter-spacing: 5px;
+      text-shadow: 0 0 18px #7136a8;
+    }
+
+    .tape-panel {
+      background: #17101f;
+      border: 2px solid #70449a;
+      padding: 35px 25px;
+      margin: 35px 0;
+      box-shadow: 0 0 20px #35134d;
+    }
+
+    .tape-label {
+      color: #9c79bb;
+      letter-spacing: 4px;
+      font-size: 13px;
+    }
+
+    .tape-drop p {
+      line-height: 1.8;
+    }
+
+    .submit-button {
+      display: inline-block;
+      margin: 25px 0;
+      padding: 18px 35px;
+      background: #542778;
+      border: 2px solid #c49aff;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      letter-spacing: 2px;
+      transition: .2s;
+    }
+
+    .submit-button:hover {
+      background: #8548b5;
+      box-shadow: 0 0 20px #a65de0;
+      transform: scale(1.04);
+    }
+
+    .private-note {
+      color: #b9a1ca;
+      font-size: 13px;
+      margin-top: 20px;
+    }
+
+    .rec {
+      color: #ff5555;
+      letter-spacing: 3px;
+      font-weight: bold;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: .25; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h2><a href="index.html">GNARBAT 🦇</a></h2>
+  <nav>
+    <a href="index.html">HOME</a>
+    <a href="skate.html">SKATE</a>
+    <a href="art.html">ART</a>
+    <a href="music.html">MUSIC</a>
+    <a href="tape-drop.html">TAPE DROP</a>
+  </nav>
+</header>
+
+<main class="tape-drop">
+
+  <p class="tape-label">GNARBAT UNDERGROUND MEDIA EXCHANGE</p>
+
+  <h1>TAPE DROP</h1>
+
+  <p>
+    Got footage? Got art? Got noise?
+    Send something into the cave.
+  </p>
+
+  <section class="tape-panel">
+    <p class="rec">● REC</p>
+
+    <h2>INSERT YOUR TAPE</h2>
+
+    <p>
+      Skate clips, artwork, photography, music,
+      and other strange transmissions are welcome.
+    </p>
+
+    <a
+      class="submit-button"
+      href="https://docs.google.com/forms/d/e/1FAIpQLSc9zXYJCQo2TcJBjpv4w1L81mQuTqIRm3wplFg_3tViRddfiQ/viewform?usp=header"
+      target="_blank"
+      rel="noopener noreferrer">
+      📼 SUBMIT YOUR TAPE
+    </a>
+
+    <p class="private-note">
+      ALL SUBMISSIONS ARE PRIVATE UNTIL REVIEWED.
+      NOTHING GETS PUBLISHED WITHOUT GNARBAT'S APPROVAL.
+    </p>
+  </section>
+
+  <p>THANKS FOR FEEDING THE CAVE.</p>
+
+  <p><a href="index.html">← BACK TO THE CAVE</a></p>
+
+</main>
+
+</body>
+</html>
