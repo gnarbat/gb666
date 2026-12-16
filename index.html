@@ -510,7 +510,52 @@ main p { color: #aaa; }
  .speech-bubble { left: 5%; }
 
 }
+.featured-tape {
+  max-width: 650px;
+  margin: 40px auto;
+  padding: 20px;
+  background: rgba(15, 5, 25, 0.9);
+  border: 2px solid #7136a8;
+  box-shadow: 0 0 18px rgba(130, 40, 220, 0.25);
+  text-align: center;
+}
 
+.featured-tape h2 {
+  color: #b77aff;
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+
+.tape-screen {
+  position: relative;
+  padding: 8px;
+  background: #08060b;
+  border: 2px solid #393044;
+}
+
+.tape-screen video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.rec {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  z-index: 2;
+  color: #ff4545;
+  font-size: 12px;
+  font-weight: bold;
+  text-shadow: 0 0 6px red;
+  pointer-events: none;
+}
+
+.tape-caption {
+  color: #a7d66d;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
 </style>
 
 </head>
@@ -550,6 +595,17 @@ main p { color: #aaa; }
 
 </main>
 
+<section class="featured-tape">
+  <h2>NOW PLAYING: GNARBAT TAPE 001</h2>
+  <div class="tape-screen">
+    <div class="rec">● REC</div>
+    <video controls playsinline preload="metadata">
+      <source src="633.mp4" type="video/mp4">
+      Your browser does not support this video.
+    </video>
+  </div>
+  <p class="tape-caption">A little footage from the cave.</p>
+</section>  
 
 <section class="chase-scene" id="chase-scene">
 
